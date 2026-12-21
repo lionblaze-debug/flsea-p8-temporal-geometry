@@ -1,5 +1,11 @@
 # FLSea P8 Temporal Geometry
 
+![Fixed P8 prediction example](assets/cover.png)
+
+*Representative Fixed P8 prediction on `rock_garden2`, frame 1374:
+Scaled AbsRel 0.110 and D1 0.886. Panels show input RGB, GT depth,
+prediction, and relative error.*
+
 Research snapshot of the monocular-temporal Stereo line developed on
 FLSea-Stereo. This repository is separated from the calibrated
 raw-stereo matcher repository because the two systems have different
@@ -48,6 +54,7 @@ scripts/                   training, evaluation, cache building, and audits
 configs/p8/                Fixed P8 run configurations for folds 0-3
 configs/hupf/              archived HUPF initialization configurations
 configs/agdd_grad/         archived AGDD+grad configurations
+assets/                    cover image and representative example gallery
 docs/                      method notes, results, failures, reproducibility
 results/                   compact JSON diagnostics
 data/                      expected external data and manifest layout
@@ -80,6 +87,14 @@ dense source:
 The models split by output family: P8 is stronger on dense geometry,
 while the calibrated raw matcher is much stronger on sparse endpoint
 reprojection. Direct output fusion does not improve P8.
+
+## Example Predictions
+
+The cover image is one of six representative examples in
+`assets/examples/`. Each figure includes the input image, GT depth,
+prediction, relative error, and the per-frame offline metrics used for
+selection. The complete candidate set and exact values are recorded in
+`assets/examples/metadata.json`.
 
 See `docs/P8_THREE_SEED_ABLATION_REPORT.md`,
 `docs/P8_MECHANISM_GATE_EXPERIMENT_REPORT_20261204.md`, and

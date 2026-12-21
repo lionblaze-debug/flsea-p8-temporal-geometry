@@ -1,0 +1,94 @@
+{
+  "method": "Fixed P8 Temporal Geometry",
+  "checkpoint_layout": "/home/liuziang/project/ARC-Depth/runs/P8_TEMPORAL_TRACKS_FIXED",
+  "resolution": [
+    320,
+    640
+  ],
+  "examples": [
+    {
+      "scale": 5.2456817626953125,
+      "scaled_abs_rel": 0.051444076001644135,
+      "d1": 0.9853110722063282,
+      "log_depth_range": 0.3170810747146604,
+      "gt_gradient_spearman": 0.10772379020944915,
+      "valid_fraction": 0.1143505859375,
+      "scene": "canyon2",
+      "fold": 0,
+      "frame_id": 13992,
+      "image": "canyon2/imgs/LFT/LFT_03_013992.tif",
+      "quality_score": 0.0987505890551224,
+      "file": "p8_canyon2_frame013992.png"
+    },
+    {
+      "scale": 3.75358247756958,
+      "scaled_abs_rel": 0.17961041629314423,
+      "d1": 0.7146212039726076,
+      "log_depth_range": 0.9968026638031007,
+      "gt_gradient_spearman": 0.1647517109408667,
+      "valid_fraction": 0.817119140625,
+      "scene": "canyon2",
+      "fold": 0,
+      "frame_id": 6,
+      "image": "canyon2/imgs/LFT/LFT_03_000006.tif",
+      "quality_score": 0.19465853017234525,
+      "file": "p8_canyon2_frame000006.png"
+    },
+    {
+      "scale": 2.5678446292877197,
+      "scaled_abs_rel": 0.11011463403701782,
+      "d1": 0.886468699759094,
+      "log_depth_range": 1.3201590111851693,
+      "gt_gradient_spearman": 0.10852957962412399,
+      "valid_fraction": 0.9749169921875,
+      "scene": "rock_garden2",
+      "fold": 2,
+      "frame_id": 1374,
+      "image": "rock_garden2/imgs/LFT/LFT_16_001374.tif",
+      "quality_score": 0.12147690166759195,
+      "file": "p8_rock_garden2_frame001374.png"
+    },
+    {
+      "scale": 2.235363483428955,
+      "scaled_abs_rel": 0.11018542945384979,
+      "d1": 0.8811975198480793,
+      "log_depth_range": 0.9941662323474885,
+      "gt_gradient_spearman": 0.06817402669040334,
+      "valid_fraction": 0.85365234375,
+      "scene": "rock_garden2",
+      "fold": 2,
+      "frame_id": 6,
+      "image": "rock_garden2/imgs/LFT/LFT_16_000006.tif",
+      "quality_score": 0.12527344945688393,
+      "file": "p8_rock_garden2_frame000006.png"
+    },
+    {
+      "scale": 2.5402441024780273,
+      "scaled_abs_rel": 0.0852598026394844,
+      "d1": 0.9318745666075969,
+      "log_depth_range": 0.9644532340392471,
+      "gt_gradient_spearman": 0.20657404824326148,
+      "valid_fraction": 0.633740234375,
+      "scene": "canyon1",
+      "fold": 3,
+      "frame_id": 22818,
+      "image": "canyon1/imgs/LFT/LFT_01_022818.tif",
+      "quality_score": 0.10081265628815556,
+      "file": "p8_canyon1_frame022818.png"
+    },
+    {
+      "scale": 5.276315212249756,
+      "scaled_abs_rel": 0.23911969363689423,
+      "d1": 0.6663039188720536,
+      "log_depth_range": 0.9636615395545952,
+      "gt_gradient_spearman": -0.007348034914079975,
+      "valid_fraction": 0.4083056640625,
+      "scene": "canyon1",
+      "fold": 3,
+      "frame_id": 11412,
+      "image": "canyon1/imgs/LFT/LFT_01_011412.tif",
+      "quality_score": 0.2546853247057994,
+      "file": "p8_canyon1_frame011412.png"
+    }
+  ]
+}
