@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.console
+*.log
+.venv/
+venv/
+.matplotlib/
+runs/
+sparse_anchors/
+manifests_protocols/
+data/FLSea/
+data/flsea/
+

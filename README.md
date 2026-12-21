@@ -1,0 +1,106 @@
+# FLSea P8 Temporal Geometry
+
+Research snapshot of the monocular-temporal Stereo line developed on
+FLSea-Stereo. This repository is separated from the calibrated
+raw-stereo matcher repository because the two systems have different
+inputs, architectures, losses, training protocols, and evaluation
+behaviors.
+
+This is a source and result archive. It does not include the FLSea
+dataset, generated manifests, sparse-anchor caches, checkpoints, or
+Slurm logs.
+
+## What This Method Is
+
+The model consumes a target left image and temporally adjacent left
+images. GT depth is used only for offline evaluation and diagnostics.
+The training objective is self-supervised and combines:
+
+- temporal photometric reprojection and self-motion estimation;
+- underwater ULAP/ICAD appearance priors;
+- HUPF heteroscedastic ULAP weighting;
+- a zero-initialized AGDD appearance-to-geometry gate;
+- sparse stereo quantile and temporal-track geometry supervision;
+- optional geometry-gradient projection.
+
+The final fixed configuration is `P8_TEMPORAL_TRACKS_FIXED`:
+
+- `DualDepthNet`: appearance and geometry encoders with gated fusion;
+- `320 x 640` input;
+- `k = 1` temporal source frame;
+- `epochs = 12`, `batch_size = 4`, `lr = 1e-4`;
+- `ulap_weight = 0.05`;
+- `stereo_quantile_weight = 1.0`;
+- `stereo_stratified_quantile_weight = 1.0`;
+- `temporal_track_weight = 1.0`;
+- `geometry_gradient_projection = true`;
+- `geometry_target_norm_ratio = 0.25`.
+
+The exact archived configurations are in `configs/p8/`, with HUPF
+initialization and AGDD+grad configurations in `configs/hupf/` and
+`configs/agdd_grad/`.
+
+## Repository Layout
+
+```text
+arc_depth/                 core model, data, losses, and calibration code
+scripts/                   training, evaluation, cache building, and audits
+configs/p8/                Fixed P8 run configurations for folds 0-3
+configs/hupf/              archived HUPF initialization configurations
+configs/agdd_grad/         archived AGDD+grad configurations
+docs/                      method notes, results, failures, reproducibility
+results/                   compact JSON diagnostics
+data/                      expected external data and manifest layout
+```
+
+## Main Results
+
+Fixed P8, four scene-isolated folds and three seeds:
+
+| Method | Val AbsRel | Test AbsRel |
+| --- | ---: | ---: |
+| Fixed P8 | **0.168488** | **0.169149** |
+| P6 stratified control | 0.217227 | 0.224229 |
+
+Fixed P8 beats the P6 control in all four folds. Removing temporal-track
+supervision degrades the four-fold test mean by `+0.003883`; removing
+geometry-gradient projection degrades it by `+0.003435`, although the
+gradient-projection effect is fold-dependent.
+
+In the frozen three-scene cross-line audit, P8 remained the strongest
+dense source:
+
+| Metric (3-scene macro) | P8 | Raw `ace02` |
+| --- | ---: | ---: |
+| projectable AbsRel | **0.1099** | 0.1764 |
+| visible boundary AbsRel | **0.1195** | 0.1807 |
+| occluded boundary AbsRel | **0.1441** | 0.2601 |
+| SIFT endpoint median | 4.553 px | **1.987 px** |
+
+The models split by output family: P8 is stronger on dense geometry,
+while the calibrated raw matcher is much stronger on sparse endpoint
+reprojection. Direct output fusion does not improve P8.
+
+See `docs/P8_THREE_SEED_ABLATION_REPORT.md`,
+`docs/P8_MECHANISM_GATE_EXPERIMENT_REPORT_20261204.md`, and
+`docs/CROSSLINE_COMPLEMENTARITY_20261221.md` for the full evidence.
+
+## Scope And Limitations
+
+- The method does not solve boundary smoothing/compression.
+- Mixed-distribution heads, cross-seed disagreement, visibility-region
+  gating, and module-level gradient-conflict projection did not produce
+  a reliable boundary improvement.
+- The cross-line endpoint comparison is not a matched training-budget
+  or matched scene-split architecture comparison.
+- Several Slurm scripts retain the original cluster account and path
+  assumptions. Adjust them before running on another system.
+
+## Start Here
+
+- Method: `docs/METHOD.md`
+- Reproducibility: `docs/REPRODUCIBILITY.md`
+- Failed mechanisms and decision gates:
+  `docs/EXPERIMENTS_AND_FAILURES.md`
+- Original Fixed P8 reports: `docs/P8_*.md`
+
