@@ -135,8 +135,9 @@ supervision changed one part of this diagnosis:
 
 - extending raw-stereo continuation from 200 to 1000 steps improved
   `dense_score_clean` from `0.29358` to `0.28926`;
-- adding training-only temporal-track supervision further improved it
-  to `0.28677`, while inference remained pair-only.
+- adding training-only track-depth supervision and increasing its
+  weight to `0.50` further improved it to `0.28412`, while inference
+  remained pair-only.
 
 Therefore, training budget and missing temporal training supervision
 were real contributors to the raw dense gap. The core boundary

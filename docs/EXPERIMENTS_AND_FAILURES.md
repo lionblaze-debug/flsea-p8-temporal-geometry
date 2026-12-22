@@ -114,14 +114,16 @@ loss for the raw stereo matcher while keeping inference pair-only.
 Across three seeds and scenes:
 
 ```text
-raw dense_score_clean: 0.28926 -> 0.28677
-raw visible boundary:  0.17913 -> 0.17688
-raw occluded boundary: 0.27119 -> 0.26854
-raw endpoint hit@5:    0.95231 -> 0.95485
+raw dense_score_clean: 0.28926 -> 0.28412
+raw visible boundary:  0.17913 -> 0.17486
+raw occluded boundary: 0.27119 -> 0.26605
+raw endpoint hit@5:    0.95231 -> 0.95838
 ```
 
 This is a positive transfer from P8 processing into the stereo line
-without adding deployment cost.
+without adding deployment cost. Wrong-frame and spatial-shuffle
+controls show that spatially coherent track-depth structure, rather
+than exact same-frame correspondence alone, is the primary mechanism.
 
 ## 9. Cross-Line Complementarity
 

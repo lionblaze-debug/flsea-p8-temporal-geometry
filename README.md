@@ -106,9 +106,11 @@ fusion training was started. See
 The P8 temporal-track cache also transfers usefully as a training-only
 auxiliary loss for the raw-stereo matcher, leaving inference pair-only.
 Across three seeds and scenes, raw `dense_score_clean` improved from
-`0.28926` to `0.28677`, visible boundary from `0.17913` to `0.17688`,
-and endpoint hit@5 from `95.23%` to `95.49%`. See
-`docs/RAW_WITHIN3_TEMPORAL_TRACK_20261222.md`.
+`0.28926` to `0.28412`, visible boundary from `0.17913` to `0.17486`,
+and endpoint hit@5 from `95.23%` to `95.84%`. Controlled wrong-frame
+and spatial-shuffle experiments show that spatially coherent track
+depth is useful even when exact same-frame alignment is broken. See
+`docs/TEMPORAL_MECHANISM_CONTROLS_20261222.md`.
 
 ### E0-C Clean Re-Screen
 
