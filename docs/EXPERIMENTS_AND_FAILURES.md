@@ -58,7 +58,24 @@ Additional boundary/occlusion attempts failed:
 These are representation, observation, and optimization-level negative
 results, not isolated tuning failures.
 
-## 5. Cross-Line Complementarity
+## 5. E0-C Clean Re-Screen
+
+The old `E0C_WEIGHTED_STEREO_FOLD0` candidate passed all three fold0
+seeds but was stopped after fold1 failed on `rock_garden1`. A clean
+LOSO3 fold1 re-test without `rock_garden1` reproduced the accuracy gain:
+
+```text
+control test AbsRel: 0.20263
+E0-C   test AbsRel: 0.19474
+delta:              -0.00789
+```
+
+The accuracy conclusion was therefore contaminated by `rock_garden1`.
+The boundary conclusion is not rescued: E0-C reduced dynamic std ratio
+by `0.0892` and edge recall by `0.0199`. It remains a global-accuracy
+tradeoff, not a boundary method.
+
+## 6. Cross-Line Complementarity
 
 The frozen cross-line audit found a clean task split:
 
@@ -68,7 +85,7 @@ The frozen cross-line audit found a clean task split:
 
 The full report is in `CROSSLINE_COMPLEMENTARITY_20261221.md`.
 
-## 6. Current Decision
+## 7. Current Decision
 
 Do not claim that Fixed P8 solves boundary smoothing/compression. Its
 role is the strongest dense reference and the anchor of the diagnostic

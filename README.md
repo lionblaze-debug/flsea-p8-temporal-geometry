@@ -88,6 +88,16 @@ The models split by output family: P8 is stronger on dense geometry,
 while the calibrated raw matcher is much stronger on sparse endpoint
 reprojection. Direct output fusion does not improve P8.
 
+### E0-C Clean Re-Screen
+
+The historical E0-C weighted-stereo candidate was re-tested on a clean
+LOSO3 fold with no `rock_garden1` in training, validation, or test.
+It improved test AbsRel from `0.20263` to `0.19474`, confirming that
+the old accuracy rejection was contaminated. However, dynamic std
+ratio dropped by `0.0892` and edge recall dropped by `0.0199`, so E0-C
+is not a boundary-compression solution. See
+`docs/E0C_CLEAN_LOSO3_SCREEN_20261222.md`.
+
 ## Example Predictions
 
 The cover image is one of six representative examples in
