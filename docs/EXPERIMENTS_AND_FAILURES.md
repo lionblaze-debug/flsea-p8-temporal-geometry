@@ -75,7 +75,21 @@ The boundary conclusion is not rescued: E0-C reduced dynamic std ratio
 by `0.0892` and edge recall by `0.0199`. It remains a global-accuracy
 tradeoff, not a boundary method.
 
-## 6. Cross-Line Complementarity
+## 6. AGDD+grad Fold3 Reselection
+
+The old fold3 AGDD+grad checkpoints were evaluated on clean LOSO3
+fold2 without retraining:
+
+```text
+seed13: clean val prefers latest; test AbsRel 0.23396 -> 0.22199
+seed15: clean val/test prefer historical best
+```
+
+Selection contamination therefore matters for some seeds, but does not
+explain the entire fold3 regression. If fold3 is reused, select seed13
+from `latest` and seed15 from `best`; no retraining is needed.
+
+## 7. Cross-Line Complementarity
 
 The frozen cross-line audit found a clean task split:
 
@@ -85,7 +99,7 @@ The frozen cross-line audit found a clean task split:
 
 The full report is in `CROSSLINE_COMPLEMENTARITY_20261221.md`.
 
-## 7. Current Decision
+## 8. Current Decision
 
 Do not claim that Fixed P8 solves boundary smoothing/compression. Its
 role is the strongest dense reference and the anchor of the diagnostic

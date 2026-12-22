@@ -98,6 +98,15 @@ ratio dropped by `0.0892` and edge recall dropped by `0.0199`, so E0-C
 is not a boundary-compression solution. See
 `docs/E0C_CLEAN_LOSO3_SCREEN_20261222.md`.
 
+### AGDD+grad Fold3 Clean Reselection
+
+Existing `best`/`latest` checkpoints were evaluated on clean LOSO3
+fold2 without retraining. Clean validation prefers `latest` for seed13
+(test AbsRel `0.23396 -> 0.22199`) but keeps `best` for seed15. Thus
+fold3 was partially affected by `rock_garden1` selection, but the
+overall regression is not selection-only. See
+`docs/AGDD_FOLD3_CLEAN_RESELECTION_20261222.md`.
+
 ## Example Predictions
 
 The cover image is one of six representative examples in
