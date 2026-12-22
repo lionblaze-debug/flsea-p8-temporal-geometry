@@ -128,3 +128,19 @@ intrinsic failure of stereo.
    corrected stereo cost volume inside the temporal P8 geometry stream.
    Output-level fusion with the current dense maps is already ruled out.
 
+## Later Update
+
+The longer-budget control and training-only P8 temporal-track
+supervision changed one part of this diagnosis:
+
+- extending raw-stereo continuation from 200 to 1000 steps improved
+  `dense_score_clean` from `0.29358` to `0.28926`;
+- adding training-only temporal-track supervision further improved it
+  to `0.28677`, while inference remained pair-only.
+
+Therefore, training budget and missing temporal training supervision
+were real contributors to the raw dense gap. The core boundary
+conclusion remains: even after these gains, raw stereo has not reached
+P8 dense-boundary accuracy, so current raw evidence still cannot replace
+a dense boundary observation.
+

@@ -103,6 +103,13 @@ Current raw evidence is redundant for this target, so no structural
 fusion training was started. See
 `docs/STEREO_PRIOR_FOR_P8_20261222.md`.
 
+The P8 temporal-track cache also transfers usefully as a training-only
+auxiliary loss for the raw-stereo matcher, leaving inference pair-only.
+Across three seeds and scenes, raw `dense_score_clean` improved from
+`0.28926` to `0.28677`, visible boundary from `0.17913` to `0.17688`,
+and endpoint hit@5 from `95.23%` to `95.49%`. See
+`docs/RAW_WITHIN3_TEMPORAL_TRACK_20261222.md`.
+
 ### E0-C Clean Re-Screen
 
 The historical E0-C weighted-stereo candidate was re-tested on a clean

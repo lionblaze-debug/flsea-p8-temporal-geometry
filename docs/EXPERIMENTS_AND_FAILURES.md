@@ -107,7 +107,23 @@ confidence, cycle, and disagreement are redundant with P8 gradient and
 texture for predicting boundary compression. Structural fusion from the
 current raw evidence was therefore not trained.
 
-## 8. Cross-Line Complementarity
+## 8. P8 Temporal Tracks Transfer As Training Supervision
+
+The P8 temporal-track cache was reused as a training-only auxiliary
+loss for the raw stereo matcher while keeping inference pair-only.
+Across three seeds and scenes:
+
+```text
+raw dense_score_clean: 0.28926 -> 0.28677
+raw visible boundary:  0.17913 -> 0.17688
+raw occluded boundary: 0.27119 -> 0.26854
+raw endpoint hit@5:    0.95231 -> 0.95485
+```
+
+This is a positive transfer from P8 processing into the stereo line
+without adding deployment cost.
+
+## 9. Cross-Line Complementarity
 
 The frozen cross-line audit found a clean task split:
 
@@ -117,7 +133,7 @@ The frozen cross-line audit found a clean task split:
 
 The full report is in `CROSSLINE_COMPLEMENTARITY_20261221.md`.
 
-## 9. Current Decision
+## 10. Current Decision
 
 Do not claim that Fixed P8 solves boundary smoothing/compression. Its
 role is the strongest dense reference and the anchor of the diagnostic
