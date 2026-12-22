@@ -88,6 +88,12 @@ The models split by output family: P8 is stronger on dense geometry,
 while the calibrated raw matcher is much stronger on sparse endpoint
 reprojection. Direct output fusion does not improve P8.
 
+The dense-gap diagnosis is documented in
+`docs/BINOCULAR_DENSE_GAP_DIAGNOSIS_20261222.md`: the comparison is not
+matched in capacity or budget, P8 already incorporates sparse stereo
+supervision and temporal context, and the current raw cost volume loses
+directional boundary evidence upstream.
+
 ### E0-C Clean Re-Screen
 
 The historical E0-C weighted-stereo candidate was re-tested on a clean
