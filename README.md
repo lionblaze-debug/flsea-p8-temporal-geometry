@@ -94,6 +94,15 @@ matched in capacity or budget, P8 already incorporates sparse stereo
 supervision and temporal context, and the current raw cost volume loses
 directional boundary evidence upstream.
 
+A structural-fusion prerequisite audit then tested whether raw entropy,
+peak confidence, cycle error, scale-aligned P8/raw disagreement, and raw
+gradient add information about P8 boundary compression beyond P8
+gradient and image texture. The full-feature model changed AUROC by
+`-0.00015` on all boundaries and `-0.00084` on visible boundaries.
+Current raw evidence is redundant for this target, so no structural
+fusion training was started. See
+`docs/STEREO_PRIOR_FOR_P8_20261222.md`.
+
 ### E0-C Clean Re-Screen
 
 The historical E0-C weighted-stereo candidate was re-tested on a clean

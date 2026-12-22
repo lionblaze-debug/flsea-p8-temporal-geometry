@@ -89,7 +89,25 @@ Selection contamination therefore matters for some seeds, but does not
 explain the entire fold3 regression. If fold3 is reused, select seed13
 from `latest` and seed15 from `best`; no retraining is needed.
 
-## 7. Cross-Line Complementarity
+## 7. Stereo Prior Incrementality For P8
+
+Current raw-stereo internal evidence was tested as a potential input to
+P8 before any structural-fusion training:
+
+```text
+P8 base (gradient + texture), all boundary: AUROC 0.70493
+full raw features, all boundary:            AUROC 0.70478
+P8 base, visible boundary:                  AUROC 0.70996
+full raw features, visible boundary:        AUROC 0.70911
+```
+
+The maximum positive improvement was `+0.00042`, below the promotion
+gate, with inconsistent signs across scenes. Current raw entropy,
+confidence, cycle, and disagreement are redundant with P8 gradient and
+texture for predicting boundary compression. Structural fusion from the
+current raw evidence was therefore not trained.
+
+## 8. Cross-Line Complementarity
 
 The frozen cross-line audit found a clean task split:
 
@@ -99,7 +117,7 @@ The frozen cross-line audit found a clean task split:
 
 The full report is in `CROSSLINE_COMPLEMENTARITY_20261221.md`.
 
-## 8. Current Decision
+## 9. Current Decision
 
 Do not claim that Fixed P8 solves boundary smoothing/compression. Its
 role is the strongest dense reference and the anchor of the diagnostic
