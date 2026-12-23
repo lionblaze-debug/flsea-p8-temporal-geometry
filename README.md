@@ -46,6 +46,23 @@ The exact archived configurations are in `configs/p8/`, with HUPF
 initialization and AGDD+grad configurations in `configs/hupf/` and
 `configs/agdd_grad/`.
 
+## ONNX Export
+
+The canonical fold0/seed20261113 Fixed P8 checkpoint is exported to
+`onnx/p8_fixed_fold0_seed20261113_depth.onnx`:
+
+- input: `image [1, 3, 320, 640]`, float32, raw RGB resized to
+  `640x320` and divided by 255;
+- output: `depth [1, 1, 320, 640]`, float32, meters in `[0.3, 13.0]`;
+- opset 17, single self-contained file (about 99.9 MiB);
+- ONNX Runtime `CPUExecutionProvider` verification against PyTorch:
+  maximum absolute error `4.77e-7`.
+
+The export script replaces the training-only `torch.quantile` 95th
+percentile in ULAP/ICAD normalization with a mathematically equivalent
+ONNX `TopK + Sort + linear interpolation` implementation. It does not
+change model weights or inference values. See `docs/ONNX_EXPORT.md`.
+
 ## Repository Layout
 
 ```text
